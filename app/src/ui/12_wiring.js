@@ -18,4 +18,6 @@ $("exportBtn").onclick=async()=>{if(!state.R)return;const data=JSON.stringify(ot
   try{await navigator.clipboard.writeText(data);setStatus("Trace JSON copied to clipboard")}catch(e){$("raw").textContent=data;$("raw").closest("details").open=true;setStatus("Trace JSON shown in Raw agent outputs")}};
 window.__mas={showTour,tourSteps,transition,runInbox,newRun,state,EXPECTED,scoreBlind,conservation,approve,otelExport,setSaved:(ds,v)=>{SAVED[ds]=v}};
 switchDs(state.ds);
+/* Open with the recorded run already loaded, so the first screen is never empty */
+(async()=>{if(!SAVED.blind)return;await loadRecorded();setStatus("Recorded live Claude run loaded (Nov 15). Click ▶ Start demo for the 6-step walkthrough, or click an email, task or trace row.")})();
 (async()=>{try{state.sample=window.claude?await window.claude.use("sample"):null}catch(e){state.sample=null}renderControls()})();

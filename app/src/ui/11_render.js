@@ -177,7 +177,7 @@ async function showTour(i){const steps=tourSteps();const el=$("tour");document.q
   if(s.spot==="#evalBox")$("evalBox").open=true;renderAll();
   const tgt=s.spot&&document.querySelector(s.spot);if(tgt){tgt.classList.add("spot");tgt.scrollIntoView({block:"nearest",behavior:"smooth"})}
   el.innerHTML=`<div class="k">Step ${i+1} of ${steps.length} · ${esc(s.k)}</div><div class="t">${esc(s.t)}</div><div class="d">${esc(s.d)}</div>${s.say?`<div class="say"><b>Say:</b> ${esc(s.say)}</div>`:""}<div class="row"><button class="btn sm" id="tExit">Exit</button><span style="display:flex;gap:8px"><button class="btn sm" id="tBack" ${i===0?"disabled":""}>Back</button><button class="btn sm primary" id="tNext">${i===steps.length-1?"Finish":"Next →"}</button></span></div>`;
-  el.hidden=false;$("tExit").onclick=()=>showTour(null);$("tBack").onclick=()=>showTour(i-1);$("tNext").onclick=()=>showTour(i+1)}
+  el.classList.toggle("right",state.layer==="be");el.hidden=false;$("tExit").onclick=()=>showTour(null);$("tBack").onclick=()=>showTour(i-1);$("tNext").onclick=()=>showTour(i+1)}
 function renderAll(){document.querySelector("main").className=state.layer==="both"?"":state.layer;["Both","Fe","Be"].forEach(k=>$("lay"+k).classList.toggle("on",state.layer===k.toLowerCase()));$("vTree").classList.toggle("on",state.view==="tree");$("vTime").classList.toggle("on",state.view==="time");$("tourBtn").disabled=!state.R||state.busy;renderControls();renderBar();renderInbox();renderTasks();renderTrace();renderEval();renderRaw()}
 renderGT();$("archBody").innerHTML=ARCH_SVG;$("howBody").innerHTML=HOW_HTML;renderPolicy();
 

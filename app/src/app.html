@@ -27,7 +27,16 @@
     </div></details>
   </div>
 </header>
-<div class="oneliner">Agents do the reading and drafting. Code controls every risky step. A person approves what goes out.</div>
+<section class="how" aria-label="How it works">
+  <div class="howh"><span class="howk">How it works</span><span class="howt">Agents do the reading and drafting · code controls every risky step · a person approves what goes out</span></div>
+  <div class="flow">
+    <div class="fs in"><b>Client email</b><span>several requests in one message, some only mentioned in passing</span></div><div class="ar">→</div>
+    <div class="fs ag"><b>Agents read and draft</b><span>split into typed tasks · look up records · draft · an LLM judge checks</span></div><div class="ar">→</div>
+    <div class="fs cd"><b>Code decides</b><span>workflow engine · permissions · safety gates · duplicates and retries</span></div><div class="ar">→</div>
+    <div class="fs en"><b>One valid end state</b><span>awaiting approval · escalated · routed to a person · needs client info</span></div><div class="ar">→</div>
+    <div class="fs hu"><b>Risk advisor approves</b><span>nothing is sent without a person</span></div>
+  </div>
+</section>
 <div class="legend"><span><span class="lay fe">Frontend</span> what the risk advisor sees and approves</span><span><span class="lay be">Backend</span> agents, workflow engine, safety gates, records</span><span><span class="lay gt">Ground truth</span> frozen expected outcome + system of record</span></div>
 <div class="status" id="status">Loading…</div>
 <div class="banner" id="killBanner" hidden>Kill switch on: no agent step runs. Open tasks are handed to a person.</div>

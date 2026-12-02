@@ -4,7 +4,7 @@
 
 A working multi-agent prototype for a commercial-insurance client service inbox. Clients email mixed requests (a certificate of insurance, a fender-bender mentioned in passing, a billing question). Today a risk advisor reads every one, looks up the policy and drafts the answer. This prototype splits each email into tasks, drafts what's safe to draft, escalates what isn't, and puts a clear next step in front of the advisor.
 
-**[▶ Open the live demo](https://arnavbansal1.github.io/service-request-agents/)** · runs in any browser, no login. Click **▶ Start demo**; it replays a recorded live AI run.
+**[▶ Open the live demo](https://arnavbansal1.github.io/service-request-agents/)** · runs in any browser, no login. It opens with a recorded live AI run already loaded; click **▶ Start demo** for a 6-step walkthrough.
 
 ![App overview: inbox, advisor console and backend trace](docs/img/app_overview.png)
 

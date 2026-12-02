@@ -4,9 +4,9 @@ function newRun(){const ds=INBOX[state.ds];const faults=JSON.parse(JSON.stringif
   return{ds:state.ds,mode:state.mode,T:newTrace(),tasks:[],emails:JSON.parse(JSON.stringify(ds.emails)),seen:{},faults,emailSpan:{},raw:[],saved:state.mode==="saved"?SAVED[state.ds]:null,sample:state.sample,killed:()=>state.killed,outage:state.outage&&state.ds==="blind"?new Set(["intake"]):null,stats:{overrides:0,denied:0,timeouts:0,retries:0,duplicates:0,invalid:0,validation:0,sends:0},sent:{},startedAt:new Date()}}
 async function runInbox(opts){opts=opts||{};if(state.busy)return;state.busy=true;renderControls();
   const R=opts.R||newRun();state.R=R;setStatus(`${R.mode==="live"?"Live Claude":"Saved run"}: processing ${R.emails.length} emails…`);
-  const t0=performance.now();
+  clock.fast=R.mode!=="live";const t0=now();
   try{for(const e of R.emails){await processEmail(R,e);renderAll()}}
-  finally{R.ms=Math.round(performance.now()-t0);state.busy=false}
+  finally{R.ms=Math.round(now()-t0);clock.fast=false;state.busy=false}
   R.check=conservation(R);R.score=state.ds==="blind"&&!R.outage?scoreBlind(R):null;
   if(R.outage){const c=R.tasks.find(t=>t.type==="claim");R.drill={claim:!!c&&c.state==="escalated_urgent"&&/backstop/.test(c.source),sends:R.stats.sends,ended:R.check.ok,retries:R.T.spans.filter(x=>/rate limited/.test(x.name)).length}}
   state.runs[state.ds].push({n:state.runs[state.ds].length+1,mode:R.mode,ms:R.ms,score:R.score,cons:R.check,dispositions:Object.fromEntries(R.tasks.map(t=>[t.type+"@"+t.email,t.state])),fault:state.persistFault,drill:!!R.outage,recorded:R.mode==="saved"&&R.ds==="blind"});

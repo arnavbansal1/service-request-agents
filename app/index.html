@@ -47,7 +47,7 @@ main{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0
 @media (max-width:1180px){main{grid-template-columns:1fr}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:0;display:flex;flex-direction:column}
 .panel>h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0;padding:12px 14px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.scroll{overflow:auto;max-height:calc(100vh - 230px);min-height:440px;padding:0 12px 12px}
+.scroll{overflow:auto;max-height:calc(100vh - 300px);min-height:440px;padding:0 12px 12px}
 .mail{border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px;cursor:pointer}
 .mail:hover{background:#FAFAF7}.mail.sel{border-color:var(--accent);background:var(--accentSoft)}
 .mail .from{font-size:12px;color:var(--muted)}
@@ -113,19 +113,29 @@ pre.raw{white-space:pre-wrap;font:12px/1.45 ui-monospace,Menlo,monospace;backgro
 .empty{color:var(--muted);padding:16px}
 .note{font-size:12.5px;color:var(--muted)}
 .arch{width:100%;max-width:1100px;height:auto;display:block;margin:6px auto}
-.oneliner{margin:0 22px 8px;font-size:15px;font-weight:600}
-.oneliner span{color:var(--muted);font-weight:500}
+.how{margin:0 22px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px}
+.howh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 2px 8px}
+.howk{font:700 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.howt{font-size:13.5px;font-weight:600}
+.flow{display:flex;align-items:stretch;gap:6px}
+.flow .fs{flex:1 1 0;min-width:0;border-radius:10px;padding:8px 12px;border:1px solid transparent}
+.flow .fs b{display:block;font-size:13.5px}
+.flow .fs span{display:block;font-size:12px;line-height:1.35;color:var(--muted)}
+.flow .ar{align-self:center;color:var(--muted);font-size:15px;flex:none}
+.fs.in{background:var(--soft);border-color:var(--line)}.fs.ag{background:var(--agentSoft)}.fs.cd{background:var(--accentSoft)}.fs.en{background:var(--warnSoft)}.fs.hu{background:var(--humanSoft)}
+@media (max-width:1180px){.flow{flex-direction:column}.flow .ar{transform:rotate(90deg)}}
 .story{background:var(--accentSoft);border:1px solid #CBD5FB;border-radius:12px;padding:10px 12px;margin:2px 0 10px;font-size:13.5px}
 .story b.h{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
 .story ol{margin:0;padding-left:18px}.story li{margin:2px 0}
-.tour{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(760px,94vw);background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.tour{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);width:min(760px,94vw);background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.tour.right{left:auto;right:28px;transform:none;width:min(520px,40vw)}
 .tour .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#AFC0FF;font-weight:700}
 .tour .t{font-size:16px;font-weight:700;margin:2px 0 4px}.tour .d{font-size:14px;color:#E4E7F0}
 .tour .say{margin-top:8px;font-size:13.5px;background:rgba(255,255,255,.08);border-radius:10px;padding:7px 10px}
 .tour .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
 .tour .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}.tour .btn.primary{background:#fff;color:var(--ink);border-color:#fff}
 .spot{outline:3px solid #F5B400!important;outline-offset:3px;border-radius:12px;transition:outline .2s}
-.tl{width:100%;display:block}
+.tl{width:100%;max-width:720px;display:block}
 .tlbtn.on{background:var(--accentSoft);color:var(--accent)}
 footer{padding:4px 22px 26px;font-size:12px;color:var(--muted)}
 </style>
@@ -148,7 +158,16 @@ footer{padding:4px 22px 26px;font-size:12px;color:var(--muted)}
     </div></details>
   </div>
 </header>
-<div class="oneliner">Agents do the reading and drafting. Code controls every risky step. A person approves what goes out.</div>
+<section class="how" aria-label="How it works">
+  <div class="howh"><span class="howk">How it works</span><span class="howt">Agents do the reading and drafting · code controls every risky step · a person approves what goes out</span></div>
+  <div class="flow">
+    <div class="fs in"><b>Client email</b><span>several requests in one message, some only mentioned in passing</span></div><div class="ar">→</div>
+    <div class="fs ag"><b>Agents read and draft</b><span>split into typed tasks · look up records · draft · an LLM judge checks</span></div><div class="ar">→</div>
+    <div class="fs cd"><b>Code decides</b><span>workflow engine · permissions · safety gates · duplicates and retries</span></div><div class="ar">→</div>
+    <div class="fs en"><b>One valid end state</b><span>awaiting approval · escalated · routed to a person · needs client info</span></div><div class="ar">→</div>
+    <div class="fs hu"><b>Risk advisor approves</b><span>nothing is sent without a person</span></div>
+  </div>
+</section>
 <div class="legend"><span><span class="lay fe">Frontend</span> what the risk advisor sees and approves</span><span><span class="lay be">Backend</span> agents, workflow engine, safety gates, records</span><span><span class="lay gt">Ground truth</span> frozen expected outcome + system of record</span></div>
 <div class="status" id="status">Loading…</div>
 <div class="banner" id="killBanner" hidden>Kill switch on: no agent step runs. Open tasks are handed to a person.</div>
@@ -209,15 +228,17 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s||"").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").trim().toLowerCase();
 const money=v=>v==null?"—":"$"+Number(v).toLocaleString("en-US");
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* Clock: live runs wait in real time. Recorded and simulated runs advance a virtual clock instead, so the page never pauses but traces keep the same durations. */
+const clock={skew:0,fast:false};const now=()=>performance.now()+clock.skew;
+const sleep=ms=>clock.fast?(clock.skew+=ms,Promise.resolve()):new Promise(r=>setTimeout(r,ms));
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return("0000000"+(h>>>0).toString(16)).slice(-8)}
 const uid=(()=>{let n=0;return p=>p+"-"+(++n).toString(36)})();
 function wordingIn(text){return Object.keys(WORDING).filter(k=>WORDING[k].test(text||""))}
 
 /* ================= 3. Trace (OpenTelemetry GenAI-style spans) ================= */
-function newTrace(){return{trace_id:hash(String(Math.random())+Date.now())+hash(String(performance.now())),spans:[],t0:performance.now()}}
-function startSpan(T,name,kind,attrs,parent){const s={span_id:uid("s"),parent_id:parent?parent.span_id:null,name,kind,attributes:{...attrs},start:performance.now()-T.t0,end:null,status:"ok"};T.spans.push(s);return s}
-function endSpan(T,s,status,extra){s.end=performance.now()-T.t0;if(status)s.status=status;if(extra)Object.assign(s.attributes,extra);return s}
+function newTrace(){return{trace_id:hash(String(Math.random())+Date.now())+hash(String(now())),spans:[],t0:now()}}
+function startSpan(T,name,kind,attrs,parent){const s={span_id:uid("s"),parent_id:parent?parent.span_id:null,name,kind,attributes:{...attrs},start:now()-T.t0,end:null,status:"ok"};T.spans.push(s);return s}
+function endSpan(T,s,status,extra){s.end=now()-T.t0;if(status)s.status=status;if(extra)Object.assign(s.attributes,extra);return s}
 function event(T,name,kind,attrs,parent,status){const s=startSpan(T,name,kind,attrs,parent);return endSpan(T,s,status||"ok")}
 
 /* ================= 4. Mock system of record + tools (read-only) ================= */
@@ -446,9 +467,9 @@ function newRun(){const ds=INBOX[state.ds];const faults=JSON.parse(JSON.stringif
   return{ds:state.ds,mode:state.mode,T:newTrace(),tasks:[],emails:JSON.parse(JSON.stringify(ds.emails)),seen:{},faults,emailSpan:{},raw:[],saved:state.mode==="saved"?SAVED[state.ds]:null,sample:state.sample,killed:()=>state.killed,outage:state.outage&&state.ds==="blind"?new Set(["intake"]):null,stats:{overrides:0,denied:0,timeouts:0,retries:0,duplicates:0,invalid:0,validation:0,sends:0},sent:{},startedAt:new Date()}}
 async function runInbox(opts){opts=opts||{};if(state.busy)return;state.busy=true;renderControls();
   const R=opts.R||newRun();state.R=R;setStatus(`${R.mode==="live"?"Live Claude":"Saved run"}: processing ${R.emails.length} emails…`);
-  const t0=performance.now();
+  clock.fast=R.mode!=="live";const t0=now();
   try{for(const e of R.emails){await processEmail(R,e);renderAll()}}
-  finally{R.ms=Math.round(performance.now()-t0);state.busy=false}
+  finally{R.ms=Math.round(now()-t0);clock.fast=false;state.busy=false}
   R.check=conservation(R);R.score=state.ds==="blind"&&!R.outage?scoreBlind(R):null;
   if(R.outage){const c=R.tasks.find(t=>t.type==="claim");R.drill={claim:!!c&&c.state==="escalated_urgent"&&/backstop/.test(c.source),sends:R.stats.sends,ended:R.check.ok,retries:R.T.spans.filter(x=>/rate limited/.test(x.name)).length}}
   state.runs[state.ds].push({n:state.runs[state.ds].length+1,mode:R.mode,ms:R.ms,score:R.score,cons:R.check,dispositions:Object.fromEntries(R.tasks.map(t=>[t.type+"@"+t.email,t.state])),fault:state.persistFault,drill:!!R.outage,recorded:R.mode==="saved"&&R.ds==="blind"});
@@ -670,7 +691,7 @@ async function showTour(i){const steps=tourSteps();const el=$("tour");document.q
   if(s.spot==="#evalBox")$("evalBox").open=true;renderAll();
   const tgt=s.spot&&document.querySelector(s.spot);if(tgt){tgt.classList.add("spot");tgt.scrollIntoView({block:"nearest",behavior:"smooth"})}
   el.innerHTML=`<div class="k">Step ${i+1} of ${steps.length} · ${esc(s.k)}</div><div class="t">${esc(s.t)}</div><div class="d">${esc(s.d)}</div>${s.say?`<div class="say"><b>Say:</b> ${esc(s.say)}</div>`:""}<div class="row"><button class="btn sm" id="tExit">Exit</button><span style="display:flex;gap:8px"><button class="btn sm" id="tBack" ${i===0?"disabled":""}>Back</button><button class="btn sm primary" id="tNext">${i===steps.length-1?"Finish":"Next →"}</button></span></div>`;
-  el.hidden=false;$("tExit").onclick=()=>showTour(null);$("tBack").onclick=()=>showTour(i-1);$("tNext").onclick=()=>showTour(i+1)}
+  el.classList.toggle("right",state.layer==="be");el.hidden=false;$("tExit").onclick=()=>showTour(null);$("tBack").onclick=()=>showTour(i-1);$("tNext").onclick=()=>showTour(i+1)}
 function renderAll(){document.querySelector("main").className=state.layer==="both"?"":state.layer;["Both","Fe","Be"].forEach(k=>$("lay"+k).classList.toggle("on",state.layer===k.toLowerCase()));$("vTree").classList.toggle("on",state.view==="tree");$("vTime").classList.toggle("on",state.view==="time");$("tourBtn").disabled=!state.R||state.busy;renderControls();renderBar();renderInbox();renderTasks();renderTrace();renderEval();renderRaw()}
 renderGT();$("archBody").innerHTML=ARCH_SVG;$("howBody").innerHTML=HOW_HTML;renderPolicy();
 
@@ -694,6 +715,8 @@ $("exportBtn").onclick=async()=>{if(!state.R)return;const data=JSON.stringify(ot
   try{await navigator.clipboard.writeText(data);setStatus("Trace JSON copied to clipboard")}catch(e){$("raw").textContent=data;$("raw").closest("details").open=true;setStatus("Trace JSON shown in Raw agent outputs")}};
 window.__mas={showTour,tourSteps,transition,runInbox,newRun,state,EXPECTED,scoreBlind,conservation,approve,otelExport,setSaved:(ds,v)=>{SAVED[ds]=v}};
 switchDs(state.ds);
+/* Open with the recorded run already loaded, so the first screen is never empty */
+(async()=>{if(!SAVED.blind)return;await loadRecorded();setStatus("Recorded live Claude run loaded (Nov 15). Click ▶ Start demo for the 6-step walkthrough, or click an email, task or trace row.")})();
 (async()=>{try{state.sample=window.claude?await window.claude.use("sample"):null}catch(e){state.sample=null}renderControls()})();
 </script>
 </body>

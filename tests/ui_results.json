@@ -1,5 +1,13 @@
 [
  {
+  "test": "opens with the recorded run loaded",
+  "pass": true
+ },
+ {
+  "test": "how-it-works strip is at the top",
+  "pass": true
+ },
+ {
   "test": "demo run renders 3 emails",
   "pass": true
  },
