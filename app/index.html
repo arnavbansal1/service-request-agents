@@ -127,15 +127,14 @@ pre.raw{white-space:pre-wrap;font:12px/1.45 ui-monospace,Menlo,monospace;backgro
 .story{background:var(--accentSoft);border:1px solid #CBD5FB;border-radius:12px;padding:10px 12px;margin:2px 0 10px;font-size:13.5px}
 .story b.h{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
 .story ol{margin:0;padding-left:18px}.story li{margin:2px 0}
-.tour{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);width:min(760px,94vw);background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
-.tour.right{left:auto;right:28px;transform:none;width:min(520px,40vw)}
+.tour{position:fixed;left:50%;top:60%;transform:translate(-50%,-50%);width:min(760px,94vw);background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
 .tour .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#AFC0FF;font-weight:700}
 .tour .t{font-size:16px;font-weight:700;margin:2px 0 4px}.tour .d{font-size:14px;color:#E4E7F0}
 .tour .say{margin-top:8px;font-size:13.5px;background:rgba(255,255,255,.08);border-radius:10px;padding:7px 10px}
 .tour .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
 .tour .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}.tour .btn.primary{background:#fff;color:var(--ink);border-color:#fff}
 .spot{outline:3px solid #F5B400!important;outline-offset:3px;border-radius:12px;transition:outline .2s}
-.tl{width:100%;max-width:720px;display:block}
+.tl{width:100%;max-width:640px;display:block}
 .tlbtn.on{background:var(--accentSoft);color:var(--accent)}
 footer{padding:4px 22px 26px;font-size:12px;color:var(--muted)}
 </style>
@@ -655,9 +654,9 @@ function storyHtml(R,e){
 function laneOf(s){const a=s.attributes;if(s.kind==="agent")return a["gen_ai.agent.name"];if(s.kind==="tool")return a["gen_ai.tool.name"]==="record_send"?"human":"tools";if(s.kind==="gate")return"gates";if(s.kind==="human")return"human";return"orchestrator"}
 function timelineSvg(R,root){const L=[["orchestrator","Workflow engine (code)","#5F5E5A"],["intake","Orchestrator agent","#534AB7"],["context","Context agent","#534AB7"],["fulfillment","Fulfillment agent","#534AB7"],["qa","LLM judge","#534AB7"],["tools","System lookups","#1E6091"],["gates","Safety gates (code)","#5F5E5A"],["human","Person","#0F6E56"]];
   const spans=R.T.spans.filter(s=>s===root||isUnder(R,s,root));if(!spans.length)return"";const t0=root.start,t1=Math.max(...spans.map(s=>s.end??s.start),t0+1);
-  const W=640,lx=150,rh=34,H=L.length*rh+40;const x=t=>lx+(t-t0)/(t1-t0)*(W-lx-10);
+  const W=640,lx=150,rh=28,H=L.length*rh+34;const x=t=>lx+(t-t0)/(t1-t0)*(W-lx-10);
   let g=`<svg class="tl" viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline of which agent, tool or gate acted when">`;
-  L.forEach(([k,n,c],i)=>{const y=i*rh+8;g+=`<rect x="0" y="${y}" width="${W}" height="${rh-4}" rx="6" fill="${i%2?"#FFFFFF":"#F7F7F3"}"/><text x="8" y="${y+20}" font-size="12" font-family="Inter,sans-serif" fill="#16213A" font-weight="600">${n}</text>`;
+  L.forEach(([k,n,c],i)=>{const y=i*rh+8;g+=`<rect x="0" y="${y}" width="${W}" height="${rh-4}" rx="6" fill="${i%2?"#FFFFFF":"#F7F7F3"}"/><text x="8" y="${y+17}" font-size="12" font-family="Inter,sans-serif" fill="#16213A" font-weight="600">${n}</text>`;
     spans.filter(s=>laneOf(s)===k&&!(s.kind==="workflow")).forEach(s=>{const a=x(s.start),b=Math.max(x(s.end??s.start),a+3);const err=s.status==="error";
       g+=`<rect x="${a.toFixed(1)}" y="${y+6}" width="${(b-a).toFixed(1)}" height="${rh-16}" rx="3" fill="${err?"#B4231A":c}" opacity="${s.kind==="state"?0.45:0.9}"><title>${esc(s.name)}${s.end!=null?" · "+Math.round(s.end-s.start)+" ms":""}</title></rect>`})});
   g+=`<text x="${lx}" y="${H-8}" font-size="11" font-family="Inter,sans-serif" fill="#5B6476">0 ms</text><text x="${W-10}" y="${H-8}" text-anchor="end" font-size="11" font-family="Inter,sans-serif" fill="#5B6476">${Math.round(t1-t0)} ms</text></svg>`;
@@ -685,13 +684,15 @@ function tourSteps(){if(state.guided)return demoSteps();const R=state.R;if(!R)re
     {k:"Safety gates",t:"Every gate is code",d:"Wording, policy match, holder requirements, evidence, citations and the LLM judge's verdict. Click Approve and it sends once; approving again does nothing.",say:"That's idempotency at the action layer.",sel:"D1",task:tk("D1","coi"),spot:"#tasks"},
     {k:"Mixed email",t:"A question and a change in one message",d:"The policy question goes down the agent path with every dollar amount checked against the record. Adding a vehicle changes coverage, so it routes to a person.",say:"Agents get the read-and-draft work. Coverage changes stay with people until we have evidence.",sel:"D2",spot:"#tasks"},
     {k:"The trace",t:"Who did what, and when",d:"Each lane is one agent, the system lookups, the gates or the person. This is OpenTelemetry-shaped, so it drops into Langfuse, Phoenix or Datadog.",say:"In production, this is how we debug, audit and alert.",sel:"D2",spot:"#trace",view:"time"}]}
+/* The guided box stays in one place for every step: centered, a little below mid-height. For a full-width section below the panels, bring that section up to just under the box. */
+function placeTour(el,tgt){if(tgt&&tgt.matches("details")){const bb=el.getBoundingClientRect(),r=tgt.getBoundingClientRect();window.scrollTo({top:scrollY+r.top-(bb.bottom+14),behavior:"smooth"})}}
 async function showTour(i){const steps=tourSteps();const el=$("tour");document.querySelectorAll(".spot").forEach(x=>x.classList.remove("spot"));
   if(i==null||i<0||i>=steps.length){state.tour=null;state.guided=false;state.layer="both";el.hidden=true;state.view="tree";renderAll();return}
   state.tour=i;const s=steps[i];if(state.guided)state.layer=s.layer||"both";if(s.before){$("tour").innerHTML='<div class="t">Running…</div>';$("tour").hidden=false;await s.before()}if(s.sel)state.sel=s.sel;state.selTask=s.task||null;if(s.view)state.view=s.view;
   if(s.spot==="#evalBox")$("evalBox").open=true;renderAll();
-  const tgt=s.spot&&document.querySelector(s.spot);if(tgt){tgt.classList.add("spot");tgt.scrollIntoView({block:"nearest",behavior:"smooth"})}
+  const tgt=s.spot&&document.querySelector(s.spot);if(tgt){tgt.classList.add("spot");tgt.scrollIntoView({block:state.layer==="be"?"start":"nearest",behavior:"smooth"})}
   el.innerHTML=`<div class="k">Step ${i+1} of ${steps.length} · ${esc(s.k)}</div><div class="t">${esc(s.t)}</div><div class="d">${esc(s.d)}</div>${s.say?`<div class="say"><b>Say:</b> ${esc(s.say)}</div>`:""}<div class="row"><button class="btn sm" id="tExit">Exit</button><span style="display:flex;gap:8px"><button class="btn sm" id="tBack" ${i===0?"disabled":""}>Back</button><button class="btn sm primary" id="tNext">${i===steps.length-1?"Finish":"Next →"}</button></span></div>`;
-  el.classList.toggle("right",state.layer==="be");el.hidden=false;$("tExit").onclick=()=>showTour(null);$("tBack").onclick=()=>showTour(i-1);$("tNext").onclick=()=>showTour(i+1)}
+  el.hidden=false;placeTour(el,tgt);$("tExit").onclick=()=>showTour(null);$("tBack").onclick=()=>showTour(i-1);$("tNext").onclick=()=>showTour(i+1)}
 function renderAll(){document.querySelector("main").className=state.layer==="both"?"":state.layer;["Both","Fe","Be"].forEach(k=>$("lay"+k).classList.toggle("on",state.layer===k.toLowerCase()));$("vTree").classList.toggle("on",state.view==="tree");$("vTime").classList.toggle("on",state.view==="time");$("tourBtn").disabled=!state.R||state.busy;renderControls();renderBar();renderInbox();renderTasks();renderTrace();renderEval();renderRaw()}
 renderGT();$("archBody").innerHTML=ARCH_SVG;$("howBody").innerHTML=HOW_HTML;renderPolicy();
 
