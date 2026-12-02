@@ -1,3 +1,5 @@
 # The built page is generated from app/src by app/build.py
 app/index.html linguist-generated=true
 docs/** linguist-documentation=true
+# Root page only redirects to the app for the hosted demo
+/index.html linguist-generated=true
